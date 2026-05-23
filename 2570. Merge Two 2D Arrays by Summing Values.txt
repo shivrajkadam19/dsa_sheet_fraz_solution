@@ -1,0 +1,39 @@
+class Solution {
+    public int[][] mergeArrays(int[][] nums1, int[][] nums2) {
+        List<int[]> result = new ArrayList<>();
+
+        int ptr1 = 0;
+        int ptr2 = 0;
+
+        while(ptr1 < nums1.length && ptr2 < nums2.length){
+            if(nums1[ptr1][0] < nums2[ptr2][0]){
+                result.add(nums1[ptr1]);
+                ptr1++;
+
+            }else if(nums1[ptr1][0] > nums2[ptr2][0]){
+                result.add(nums2[ptr2]);
+                ptr2++;
+            }else{
+
+                result.add(new int[]{
+                    nums1[ptr1][0], nums1[ptr1][1] + nums2[ptr2][1]
+                });
+
+                ptr1++;
+                ptr2++;
+            }
+        }
+
+        while(ptr1 < nums1.length){
+            result.add(nums1[ptr1]);
+            ptr1++;
+        }
+
+        while(ptr2 < nums2.length){
+            result.add(nums2[ptr2]);
+            ptr2++;
+        }
+
+        return result.toArray(new int[result.size()][]);
+    }
+}
